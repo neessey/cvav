@@ -12,13 +12,23 @@ import {
   Image as ImageIcon, UploadCloud, Link as LinkIcon, CalendarRange,
   Key,
   Save,
-  ShieldAlert
+  ShieldAlert,
+  QrCode
 } from "lucide-react";
 import { 
   BarChart as RecBarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer,
   PieChart, Pie, Cell
 } from "recharts";
 import { Member, MemberGrade, Activity, NewsArticle, GalleryItem } from "../types";
+
+const getDefaultPhoto = (nom: string, prenoms: string) => {
+  const initials = `${nom.charAt(0)}${prenoms.charAt(0)}`;
+  return `https://ui-avatars.com/api/?name=${initials}&background=1B2E8A&color=fff&size=128&font-size=0.5&rounded=true`;
+};
+// Fonction pour détecter les URLs Unsplash
+const isUnsplashUrl = (url: string) => {
+  return url && (url.includes('unsplash.com') || url.includes('images.unsplash.com'));
+};
 
 interface AdminDashboardProps {
   members: Member[];
@@ -162,6 +172,9 @@ export default function AdminDashboard({
   const [newSanctionReason, setNewSanctionReason] = useState("");
   const [newSanctionPenalty, setNewSanctionPenalty] = useState("");
   const [newSanctionDate, setNewSanctionDate] = useState("");
+  // Ajouter près des autres états (vers le début du composant)
+const [uploadingPhoto, setUploadingPhoto] = useState(false);
+const [photoUploadProgress, setPhotoUploadProgress] = useState(0);
 
   // Editor states for members
   const [editingMember, setEditingMember] = useState<Member | null>(null);
@@ -327,6 +340,7 @@ export default function AdminDashboard({
       showToast("La fiche du membre a été mise à jour !");
     }
   };
+
 
   // MODIFIED: Handle add activity with start and end dates
   const handleAddActivitySubmit = (e: React.FormEvent) => {
@@ -494,6 +508,37 @@ const handlePasswordChange = (e: React.FormEvent) => {
            m.id.toLowerCase().includes(searchMemberQuery.toLowerCase()) ||
            m.grade.toLowerCase().includes(searchMemberQuery.toLowerCase());
   });
+// Fonction pour uploader une photo vers Cloudinary
+const uploadToCloudinary = async (file: File): Promise<string> => {
+  const formData = new FormData();
+  formData.append('file', file);
+  formData.append('upload_preset', 'cvav_unsigned'); // Remplacez par votre preset
+  formData.append('cloud_name', 'dxly6ufnb'); // Remplacez par votre cloud name
+  formData.append('folder', 'cvav_membres'); // Dossier dans Cloudinary
+
+  try {
+    const response = await fetch(
+      `https://api.cloudinary.com/v1_1/dxly6ufnb/image/upload`,
+      {
+        method: 'POST',
+        body: formData,
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error('Erreur lors de l\'upload');
+    }
+
+    const data = await response.json();
+    return data.secure_url; // URL sécurisée de l'image
+  } catch (error) {
+    console.error('Erreur Cloudinary:', error);
+    throw error;
+  }
+};
+  function setQrModalOpen(arg0: boolean): void {
+    throw new Error("Function not implemented.");
+  }
 
   return (
     <div className="space-y-6 md:space-y-8 select-none px-4 md:px-0">
@@ -812,20 +857,21 @@ const handlePasswordChange = (e: React.FormEvent) => {
                           <tr key={member.id} className="hover:bg-gray-50/50 transition-colors">
                             <td className="p-3 md:p-4">
                               <div className="flex items-center gap-3">
-                                <div className="w-8 h-8 md:w-9 md:h-9 rounded-full overflow-hidden bg-gray-100 relative shrink-0 border border-gray-200/50">
-                                  {member.photoUrl ? (
-                                    <img 
-                                      referrerPolicy="no-referrer"
-                                      src={member.photoUrl} 
-                                      alt={member.nom} 
-                                      className="w-full h-full object-cover"
-                                    />
-                                  ) : (
-                                    <div className="w-full h-full flex items-center justify-center text-xs font-bold text-gray-400 bg-gray-200">
-                                      {member.nom.substring(0, 1)}
-                                    </div>
-                                  )}
-                                </div>
+                               <div className="w-8 h-8 md:w-9 md:h-9 rounded-full overflow-hidden bg-gray-100 relative shrink-0 border border-gray-200/50">
+  {member.photoUrl && !member.photoUrl.includes('unsplash.com') ? (
+    <img 
+      src={member.photoUrl} 
+      alt={member.nom} 
+      className="w-full h-full object-cover"
+    />
+  ) : (
+    <img 
+      src={getDefaultPhoto(member.nom, member.prenoms)} 
+      alt={member.nom} 
+      className="w-full h-full object-cover"
+    />
+  )}
+</div>
                                 <div className="min-w-0">
                                   <h4 className="font-sans font-bold text-gray-900 truncate max-w-[80px] md:max-w-[130px] uppercase">
                                     {member.nom}
@@ -1798,8 +1844,11 @@ const handlePasswordChange = (e: React.FormEvent) => {
         </div>
       </div>
     </div>
+    
   </div>
+  
 )}
+
         </div>
       )}
 
@@ -1824,6 +1873,93 @@ const handlePasswordChange = (e: React.FormEvent) => {
                 <div className="space-y-3">
                   <h4 className="font-sans font-bold text-xs text-[#1B2E8A] border-l-2 border-[#00ACED] pl-1.5 uppercase">Informations Enfant</h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4">
+                    {/* Dans la section "Informations Enfant" */}
+<div className="space-y-2 col-span-1 sm:col-span-2">
+  <label className="block text-gray-500 font-bold uppercase tracking-wider mb-1">
+    Photo de l'enfant
+  </label>
+  <div className="flex items-center gap-4">
+   <div className="w-20 h-20 rounded-full overflow-hidden bg-gray-100 border-2 border-gray-200 flex items-center justify-center">
+  {editingMember.photoUrl && !editingMember.photoUrl.includes('unsplash.com') ? (
+    <img 
+      src={editingMember.photoUrl} 
+      alt={editingMember.nom}
+      className="w-full h-full object-cover"
+    />
+  ) : (
+    <img 
+      src={getDefaultPhoto(editingMember.nom, editingMember.prenoms)} 
+      alt={editingMember.nom}
+      className="w-full h-full object-cover"
+    />
+  )}
+</div>
+    <div className="flex-1 space-y-2">
+      <input
+        type="file"
+        accept="image/*"
+        onChange={async (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+
+          setUploadingPhoto(true);
+          setPhotoUploadProgress(0);
+
+          try {
+            // Simuler une progression
+            const interval = setInterval(() => {
+              setPhotoUploadProgress(prev => Math.min(prev + 10, 90));
+            }, 200);
+
+            // Upload vers Cloudinary
+            const imageUrl = await uploadToCloudinary(file);
+            
+            clearInterval(interval);
+            setPhotoUploadProgress(100);
+
+            // Mettre à jour le membre avec la nouvelle URL
+            setEditingMember({ 
+              ...editingMember, 
+              photoUrl: imageUrl 
+            });
+
+            showToast("✅ Photo téléchargée avec succès !");
+          } catch (error) {
+            showToast("❌ Erreur lors du téléchargement de la photo");
+            console.error(error);
+          } finally {
+            setUploadingPhoto(false);
+            setPhotoUploadProgress(0);
+          }
+        }}
+        className="w-full text-xs p-2 bg-gray-50 border border-gray-200 rounded-lg file:mr-2 file:py-1 file:px-3 file:rounded-lg file:border-0 file:bg-[#1B2E8A] file:text-white file:text-xs file:font-bold hover:file:bg-black disabled:opacity-50"
+        disabled={uploadingPhoto}
+      />
+      {uploadingPhoto && (
+        <div className="w-full bg-gray-200 rounded-full h-1.5">
+          <div 
+            className="bg-[#1B2E8A] h-1.5 rounded-full transition-all duration-300"
+            style={{ width: `${photoUploadProgress}%` }}
+          />
+        </div>
+      )}
+    </div>
+    {editingMember.photoUrl && !uploadingPhoto && (
+      <button
+        type="button"
+        onClick={() => {
+          if (confirm("Voulez-vous supprimer cette photo ?")) {
+            setEditingMember({ ...editingMember, photoUrl: "" });
+            showToast("Photo supprimée");
+          }
+        }}
+        className="p-1.5 text-red-500 hover:bg-red-50 rounded-lg"
+      >
+        <X className="w-4 h-4" />
+      </button>
+    )}
+  </div>
+</div>
                     <div>
                       <label className="block text-gray-500 font-bold uppercase tracking-wider mb-1">Nom</label>
                       <input

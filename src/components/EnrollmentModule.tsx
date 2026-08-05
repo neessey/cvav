@@ -6,7 +6,9 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { 
-  QrCode, UserPlus, ShieldCheck, Mail, Phone, Heart, ClipboardCheck, ArrowRight, Sparkles, Check, Copy, Printer, Award, FileText, Smartphone, X, Share2, MessageSquare
+  QrCode, UserPlus, ShieldCheck, Mail, Phone, Heart, ClipboardCheck, ArrowRight, Sparkles, Check, Copy, Printer, Award, FileText, Smartphone, X, Share2, MessageSquare,
+  Users, 
+  AlertTriangle
 } from "lucide-react";
 import { Member, MemberGrade } from "../types";
 import { uploadToCloudinary } from "../lib/upload";
@@ -108,26 +110,26 @@ export default function EnrollmentModule({ onRegisterMember, appUrl }: Enrollmen
       age--;
     }
 
-    if (age >= 16) {
+    if (age >= 15) {
       return {
         grade: MemberGrade.MENEUR,
         age,
         label: "Meneur",
-        explanation: `Foulard Jaune et Blanc (${age} ans) • Grade des jeunes animateurs et encadreurs (16 ans et plus).`
+        explanation: `Foulard Blanc bordé d'Orange  (15 ans et plus).`
       };
-    } else if (age >= 13) {
+    } else if (age >= 12) {
       return {
         grade: MemberGrade.AINE,
         age,
         label: "Aîné",
-        explanation: `Foulard Jaune (${age} ans) • Le grand âge de l'action de grâce (13 à 15 ans).`
+        explanation: `Foulard Orange bordé de Blanc  (12 à 15 ans).`
       };
-    } else if (age >= 10) {
+    } else if (age >= 9) {
       return {
         grade: MemberGrade.CADET,
         age,
         label: "Cadet",
-        explanation: `Foulard Vert (${age} ans) • L'âge du courage et de la fidélité d'action (10 à 12 ans).`
+        explanation: `Foulard Vert bordé de Blanc  (9 à 12 ans).`
       };
     } else {
       return {
@@ -136,7 +138,7 @@ export default function EnrollmentModule({ onRegisterMember, appUrl }: Enrollmen
         label: "Benjamin",
         explanation: age < 6
           ? `(${age} ans) • Trop jeune (sera accueilli comme sympathisant).`
-          : `Foulard Bleu (${age} ans) • L'âge de l'obéissance et de l'écoute en équipe (6 à 9 ans).`
+          : `Foulard Bleu bordé de Blanc  (6 à 9 ans).`
       };
     }
   };
@@ -258,616 +260,596 @@ export default function EnrollmentModule({ onRegisterMember, appUrl }: Enrollmen
   };
 
   return (
-    <div className="space-y-8 select-none max-w-4xl mx-auto py-4">
-      
-      {/* Sleek Design Form Header and Control Band */}
-      <div className="border border-black/10 bg-transparent p-6 sm:p-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+    <div className="space-y-8 select-none max-w-5xl mx-auto py-6 px-4">
+  
+  {/* Header avec badge et titre élégant */}
+  <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-black/5 pb-6">
+    <div className="space-y-1">
+      <div className="flex items-center gap-3">
+        <div className="w-10 h-10 bg-[#1B2E8A] flex items-center justify-center text-white font-black text-sm">
+          <Users className="w-5 h-5" />
+        </div>
         <div>
-          <span className="text-[#C62828] font-mono text-[9px] uppercase tracking-widest block font-black mb-1">
-             adhésion rentrée pastorale
-          </span>
-          <h2 className="font-serif font-black text-2xl sm:text-3xl text-black leading-none lowercase">
-            bulletin d'inscription numérique
+          <h2 className="text-xl font-bold font-sans text-gray-900 tracking-tight">
+            Nouvelle inscription
           </h2>
-          <p className="text-black/60 text-xs mt-2 max-w-lg leading-relaxed font-medium">
-            Remplissez directement la fiche pour les cœurs &amp; âmes vaillantes. Vous pouvez aussi détacher un mini code QR pour le faire remplir à d'autres parents depuis leur smartphone.
+          <p className="text-[10px] text-gray-400 font-mono uppercase tracking-wider">
+            Formulaire d'adhésion • Section CV-AV
           </p>
         </div>
+      </div>
+    </div>
+    <div className="flex items-center gap-2 text-[10px] text-gray-400 font-mono">
+      <span className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></span>
+      <span>Tous les champs sont requis</span>
+    </div>
+  </div>
 
-        {/* Small Elegant QR Code Action Button */}
-        <button
-          onClick={() => setQrModalOpen(true)}
-          className="shrink-0 flex items-center gap-2.5 px-5 py-3 bg-[#1B2E8A] hover:bg-[#C62828] text-white text-[9px] font-mono font-bold tracking-widest uppercase transition-all duration-300 cursor-pointer border border-transparent"
-          data-cursor-text="qr code"
-        >
-          <QrCode className="w-4 h-4" />
-          partager par qr code
-        </button>
+  {/* Main Form Block */}
+  <div className="bg-white border border-gray-100 rounded-2xl shadow-sm p-6 md:p-10">
+    <form onSubmit={handleRegister} className="space-y-10">
+      
+      {/* SECTION 1: ENFANT */}
+      <div className="space-y-6">
+        <div className="flex items-center gap-4 border-b border-gray-100 pb-3">
+          <div className="w-8 h-8 bg-[#1B2E8A]/10 rounded-lg flex items-center justify-center">
+            <span className="text-[10px] font-black text-[#1B2E8A]">01</span>
+          </div>
+          <div>
+            <h4 className="font-bold text-sm text-gray-900">Renseignements de l'enfant</h4>
+            <p className="text-[10px] text-gray-400 font-mono">Identité et informations personnelles</p>
+          </div>
+        </div>
+        
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="space-y-1.5">
+            <label className="block text-[10px] font-bold text-gray-600 uppercase tracking-wider">
+              Nom de famille <span className="text-red-500">*</span>
+            </label>
+            <input
+              type="text"
+              required
+              placeholder="Ex: ADOU"
+              value={nom}
+              onChange={(e) => setNom(e.target.value)}
+              className="w-full px-4 py-3 bg-gray-50/50 border border-gray-200 rounded-xl hover:bg-white hover:border-[#1B2E8A]/30 focus:bg-white focus:border-[#1B2E8A] focus:outline-none transition-all duration-200 font-medium uppercase text-sm"
+            />
+          </div>
+
+          <div className="space-y-1.5">
+            <label className="block text-[10px] font-bold text-gray-600 uppercase tracking-wider">
+              Prénoms <span className="text-red-500">*</span>
+            </label>
+            <input
+              type="text"
+              required
+              placeholder="Ex: ANGE NOËL"
+              value={prenoms}
+              onChange={(e) => setPrenoms(e.target.value)}
+              className="w-full px-4 py-3 bg-gray-50/50 border border-gray-200 rounded-xl hover:bg-white hover:border-[#1B2E8A]/30 focus:bg-white focus:border-[#1B2E8A] focus:outline-none transition-all duration-200 font-medium text-sm"
+            />
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="space-y-1.5">
+            <label className="block text-[10px] font-bold text-gray-600 uppercase tracking-wider">
+              Sexe <span className="text-red-500">*</span>
+            </label>
+            <div className="flex gap-2">
+              {["Garçon", "Fille"].map((g) => (
+                <button
+                  key={g}
+                  type="button"
+                  onClick={() => setGenre(g as any)}
+                  className={`flex-1 py-2.5 text-xs font-bold uppercase tracking-wider rounded-xl transition-all duration-200 ${
+                    genre === g
+                      ? "bg-[#1B2E8A] text-white shadow-md shadow-[#1B2E8A]/20"
+                      : "bg-gray-50/50 text-gray-500 border border-gray-200 hover:bg-gray-100"
+                  }`}
+                >
+                  {g}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="space-y-1.5">
+            <label className="block text-[10px] font-bold text-gray-600 uppercase tracking-wider">
+              Date de naissance <span className="text-red-500">*</span>
+            </label>
+            <input
+              type="date"
+              required
+              value={dateNaissance}
+              onChange={(e) => setDateNaissance(e.target.value)}
+              className="w-full px-4 py-2.5 bg-gray-50/50 border border-gray-200 rounded-xl hover:bg-white hover:border-[#1B2E8A]/30 focus:bg-white focus:border-[#1B2E8A] focus:outline-none transition-all duration-200 text-sm"
+            />
+          </div>
+
+          <div className="space-y-1.5">
+            <label className="block text-[10px] font-bold text-gray-600 uppercase tracking-wider">
+              Lieu de naissance
+            </label>
+            <input
+              type="text"
+              placeholder="Ex: Abidjan, Cocody"
+              value={lieuNaissance}
+              onChange={(e) => setLieuNaissance(e.target.value)}
+              className="w-full px-4 py-3 bg-gray-50/50 border border-gray-200 rounded-xl hover:bg-white hover:border-[#1B2E8A]/30 focus:bg-white focus:border-[#1B2E8A] focus:outline-none transition-all duration-200 text-sm"
+            />
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="space-y-1.5">
+            <label className="block text-[10px] font-bold text-gray-600 uppercase tracking-wider">
+              Quartier d'habitation
+            </label>
+            <input
+              type="text"
+              placeholder="Ex: Angré 8ème Tranche"
+              value={lieuHabitation}
+              onChange={(e) => setLieuHabitation(e.target.value)}
+              className="w-full px-4 py-3 bg-gray-50/50 border border-gray-200 rounded-xl hover:bg-white hover:border-[#1B2E8A]/30 focus:bg-white focus:border-[#1B2E8A] focus:outline-none transition-all duration-200 text-sm"
+            />
+          </div>
+        </div>
+
+        {/* Grade Auto-Calculé - Version améliorée */}
+        {dateNaissance && (
+          <div className="relative overflow-hidden bg-[#00ACED] rounded-xl p-5 text-white">
+            <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full blur-2xl"></div>
+            <div className="absolute bottom-0 left-0 w-24 h-24 bg-white/5 rounded-full blur-2xl"></div>
+            
+            <div className="relative flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div className="flex items-center gap-4">
+                <div className="w-14 h-14 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center border border-white/20">
+                  <span className="text-2xl font-black">{currentCalculation.grade.substring(0, 2).toUpperCase()}</span>
+                </div>
+                <div>
+                  <p className="text-[10px] text-white/70 font-mono uppercase tracking-wider">Grade </p>
+                  <h5 className="text-xl font-bold font-sans">{currentCalculation.label}</h5>
+                  <p className="text-sm text-white/80">{currentCalculation.explanation}</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-4 bg-white/10 backdrop-blur-sm rounded-xl px-4 py-2 border border-white/20">
+                <span className="text-[10px] text-white/70 font-mono uppercase">Âge</span>
+                <span className="text-2xl font-black">{currentCalculation.age} ans</span>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Sacrements */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-gray-50/50 rounded-xl p-4 border border-gray-100">
+          <label className="flex items-center gap-3 cursor-pointer hover:bg-white/50 p-2 rounded-lg transition-all">
+            <input
+              type="checkbox"
+              checked={baptise}
+              onChange={(e) => setBaptise(e.target.checked)}
+              className="w-5 h-5 rounded border-gray-300 text-[#1B2E8A] focus:ring-0 focus:ring-offset-0 accent-[#1B2E8A]"
+            />
+            <div>
+              <span className="text-sm font-semibold text-gray-700">Baptisé(e)</span>
+              <p className="text-[10px] text-gray-400">A reçu le sacrement de baptême</p>
+            </div>
+          </label>
+
+          <label className="flex items-center gap-3 cursor-pointer hover:bg-white/50 p-2 rounded-lg transition-all">
+            <input
+              type="checkbox"
+              checked={confirme}
+              onChange={(e) => setConfirme(e.target.checked)}
+              className="w-5 h-5 rounded border-gray-300 text-[#1B2E8A] focus:ring-0 focus:ring-offset-0 accent-[#1B2E8A]"
+            />
+            <div>
+              <span className="text-sm font-semibold text-gray-700">Confirmé(e)</span>
+              <p className="text-[10px] text-gray-400">A reçu le sacrement de confirmation</p>
+            </div>
+          </label>
+        </div>
       </div>
 
-      {/* Main Core Form Block */}
-      <div className="border border-black/10 bg-transparent p-6 sm:p-10 space-y-8">
-        <form onSubmit={handleRegister} className="space-y-10 text-xs">
-          
-          {/* Group 1: Enfant */}
-          <div className="space-y-6">
-            <div className="border-b border-black/10 pb-3 flex items-center justify-between">
-              <h4 className="font-mono font-black text-[10px] text-[#C62828] uppercase tracking-widest">
-                01 / renseignements de l'enfant
-              </h4>
-              <span className="text-black/30 font-mono text-[9px] uppercase">[ requis * ]</span>
-            </div>
-            
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div>
-                <label className="block font-mono tracking-wider text-[9px] uppercase font-black text-black/50 mb-2">
-                  nom de famille <span className="text-[#C62828] font-bold">*</span>
-                </label>
-                <input
-                  type="text"
-                  required
-                  placeholder="EX: ADOU"
-                  value={nom}
-                  onChange={(e) => setNom(e.target.value)}
-                  className="w-full px-4 py-3 bg-white border border-black/10 hover:border-black/30 focus:border-black focus:bg-transparent outline-hidden font-sans font-medium transition duration-200 uppercase"
-                />
-              </div>
+      {/* SECTION 2: PARENTS */}
+      <div className="space-y-6">
+        <div className="flex items-center gap-4 border-b border-gray-100 pb-3">
+          <div className="w-8 h-8 bg-[#C62828]/10 rounded-lg flex items-center justify-center">
+            <span className="text-[10px] font-black text-[#C62828]">02</span>
+          </div>
+          <div>
+            <h4 className="font-bold text-sm text-gray-900">Responsables légaux</h4>
+            <p className="text-[10px] text-gray-400 font-mono">Informations des parents ou tuteurs</p>
+          </div>
+        </div>
 
-              <div>
-                <label className="block font-mono tracking-wider text-[9px] uppercase font-black text-black/50 mb-2">
-                  prénoms de l'enfant <span className="text-[#C62828] font-bold">*</span>
-                </label>
-                <input
-                  type="text"
-                  required
-                  placeholder="EX: ANGE NOËL"
-                  value={prenoms}
-                  onChange={(e) => setPrenoms(e.target.value)}
-                  className="w-full px-4 py-3 bg-white border border-black/10 hover:border-black/30 focus:border-black focus:bg-transparent outline-hidden font-sans font-medium transition duration-200"
-                />
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div>
-                <label className="block font-mono tracking-wider text-[9px] uppercase font-black text-black/50 mb-2">
-                  sexe de l'enfant <span className="text-[#C62828] font-bold">*</span>
-                </label>
-                <div className="flex gap-2">
-                  {["Garçon", "Fille"].map((g) => (
-                    <button
-                      key={g}
-                      type="button"
-                      onClick={() => setGenre(g as any)}
-                      className={`flex-1 py-3 text-center text-[9px] font-mono font-bold uppercase tracking-widest border transition-all duration-300 ${
-                        genre === g
-                          ? "bg-[#1B2E8A] text-white border-[#1B2E8A]"
-                          : "bg-transparent text-black/50 border-black/10 hover:border-black/30"
-                      }`}
-                    >
-                      {g}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div>
-                <label className="block font-mono tracking-wider text-[9px] uppercase font-black text-black/50 mb-2">
-                  date de naissance <span className="text-[#C62828] font-bold">*</span>
-                </label>
-                <input
-                  type="date"
-                  required
-                  value={dateNaissance}
-                  onChange={(e) => setDateNaissance(e.target.value)}
-                  className="w-full px-4 py-2.5 bg-white border border-black/10 hover:border-black/30 focus:border-black outline-hidden font-sans font-medium hover:cursor-pointer"
-                />
-              </div>
-
-              {/* Real-time calculated Grade & Age display banner */}
-              {dateNaissance && (
-                <div className="col-span-1 md:col-span-3 border border-[#C62828]/20 bg-black text-white p-5 space-y-2 mt-2 transition-all duration-350 ease-out">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[#C62828] font-mono text-[9px] uppercase tracking-widest font-black">
-                       GRADE SJP2 AUTOMATIQUEMENT CALCULÉ
-                    </span>
-                    <span className="bg-[#C62828] text-white text-[8.5px] font-mono font-bold uppercase py-0.5 px-2">
-                      ÂGE PRÉCIS : {currentCalculation.age} ANS
-                    </span>
-                  </div>
-                  
-                  <div className="flex items-center gap-3.5 pt-1">
-                    <div className="w-10 h-10 border border-white/20 bg-white/5 flex items-center justify-center font-mono font-bold text-[#C62828] text-sm shrink-0">
-                      {currentCalculation.grade.substring(0, 2).toUpperCase()}
-                    </div>
-                    <div>
-                      <h5 className="font-serif font-black text-lg lowercase leading-none">
-                        grade : {currentCalculation.label}
-                      </h5>
-                      <p className="text-white/60 text-[10.5px] font-medium font-sans mt-1 leading-normal">
-                        {currentCalculation.explanation}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              <div>
-                <label className="block font-mono tracking-wider text-[9px] uppercase font-black text-black/50 mb-2">
-                  lieu de naissance
-                </label>
-                <input
-                  type="text"
-                  placeholder="Cocody, Abidjan"
-                  value={lieuNaissance}
-                  onChange={(e) => setLieuNaissance(e.target.value)}
-                  className="w-full px-4 py-3 bg-white border border-black/10 hover:border-black/30 focus:border-black focus:bg-transparent outline-hidden font-sans font-medium transition duration-200"
-                />
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div>
-                <label className="block font-mono tracking-wider text-[9px] uppercase font-black text-black/50 mb-2">
-                  lieu d'habitation précis / quartier
-                </label>
-                <input
-                  type="text"
-                  placeholder="Angré 8ème Tranche, Château d'Eau"
-                  value={lieuHabitation}
-                  onChange={(e) => setLieuHabitation(e.target.value)}
-                  className="w-full px-4 py-3 bg-white border border-black/10 hover:border-black/30 focus:border-black focus:bg-transparent outline-hidden font-sans font-medium transition duration-200"
-                />
-              </div>
-
-              <div>
-                <label className="block font-mono tracking-wider text-[9px] uppercase font-black text-black/50 mb-2">
-                  année de catéchèse actuelle
-                </label>
-                <select
-                  value={anneeCatechese}
-                  onChange={(e) => setAnneeCatechese(e.target.value)}
-                  className="w-full px-4 py-3 bg-white border border-black/10 hover:border-black/30 focus:border-black outline-hidden font-sans font-medium hover:cursor-pointer transition duration-200"
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="space-y-1.5">
+            <label className="block text-[10px] font-bold text-gray-600 uppercase tracking-wider">
+              Lien de parenté
+            </label>
+            <div className="flex gap-1 bg-gray-50/50 p-1 rounded-xl border border-gray-200">
+              {["Père", "Mère", "Tuteur"].map((type) => (
+                <button
+                  key={type}
+                  type="button"
+                  onClick={() => setParentType(type as any)}
+                  className={`flex-1 py-2 text-[10px] font-bold uppercase tracking-wider rounded-lg transition-all duration-200 ${
+                    parentType === type
+                      ? "bg-[#1B2E8A] text-white shadow-sm"
+                      : "text-gray-500 hover:text-gray-700 hover:bg-gray-100"
+                  }`}
                 >
-                  <option value="Éveil Religieux">Éveil Religieux</option>
-                  <option value="1ère Année Communion">1ère Année Communion</option>
-                  <option value="2ème Année Communion">2ème Année Communion</option>
-                  <option value="Profession de foi">Profession de foi (Communion Solennelle)</option>
-                  <option value="1ère Confirmations">1ère Confirmations</option>
-                  <option value="2ème Confirmations">2ème Confirmations</option>
-                  <option value="Pas de Catéchèse (Trop jeune)">Pas encore de catéchèse</option>
-                </select>
-              </div>
-            </div>
-
-            {/* Sacraments checkboxes inside elegant line frames */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 border border-black/10 p-5 mt-2 bg-black/[0.01]">
-              <label className="flex items-center gap-3 cursor-pointer select-none">
-                <input
-                  type="checkbox"
-                  checked={baptise}
-                  onChange={(e) => setBaptise(e.target.checked)}
-                  className="w-4.5 h-4.5 text-black border-black/20 focus:ring-0 rounded-none bg-white cursor-pointer accent-black"
-                />
-                <div>
-                  <span className="font-mono font-bold uppercase text-[9px] text-black">l'enfant est baptisé</span>
-                  <p className="text-[10px] text-black/40 font-medium font-sans">A déjà reçu le sacrement de baptême.</p>
-                </div>
-              </label>
-
-              <label className="flex items-center gap-3 cursor-pointer select-none">
-                <input
-                  type="checkbox"
-                  checked={confirme}
-                  onChange={(e) => setConfirme(e.target.checked)}
-                  className="w-4.5 h-4.5 text-black border-black/20 focus:ring-0 rounded-none bg-white cursor-pointer accent-black"
-                />
-                <div>
-                  <span className="font-mono font-bold uppercase text-[9px] text-black">l'enfant est confirmé</span>
-                  <p className="text-[10px] text-black/40 font-medium font-sans">A déjà reçu le sacrement de confirmation.</p>
-                </div>
-              </label>
-            </div>
-
-            {/* Photo de l'enfant avec intégration Cloudinary */}
-            <div className="border border-black/10 p-5 bg-black/[0.01] space-y-4">
-              <div>
-                <span className="font-mono font-bold uppercase text-[9px] text-[#C62828] block mb-1">
-                  Photo de l'enfant <span className="text-black/30 font-mono text-[9px] lowercase">[ optionnelle mais recommandée * ]</span>
-                </span>
-                <p className="text-[10px] text-black/40 font-medium font-sans">
-                  Téléversez un portrait clair de l'enfant pour son carnet et sa carte officielle de membre.
-                </p>
-              </div>
-
-              <div className="flex flex-col sm:flex-row items-center gap-4">
-                {/* Boîte d'aperçu */}
-                <div className="w-20 h-20 border border-black/15 bg-white shrink-0 overflow-hidden flex items-center justify-center relative">
-                  {childPhoto ? (
-                    <img src={childPhoto} className="w-full h-full object-cover" alt="Aperçu de l'enfant" />
-                  ) : (
-                    <div className="text-center p-2 select-none">
-                      <span className="text-[9px] font-mono text-black/30 uppercase">pas de photo</span>
-                    </div>
-                  )}
-                  {childPhoto && (
-                    <button
-                      type="button"
-                      onClick={() => setChildPhoto("")}
-                      className="absolute top-0.5 right-0.5 bg-red-600 text-white p-0.5 rounded-xs hover:bg-red-700 transition"
-                      title="Supprimer la photo"
-                    >
-                      <X className="w-3 h-3" />
-                    </button>
-                  )}
-                </div>
-
-                {/* Bouton d'action de téléversement */}
-                <div className="flex-1 w-full space-y-2">
-                  <label className="inline-block px-4 py-2.5 bg-[#1B2E8A] hover:bg-[#C62828] text-white text-[9px] font-mono font-bold uppercase tracking-widest transition-all duration-300 cursor-pointer border border-transparent">
-                    Choisir une photo
-                    <input
-                      type="file"
-                      accept="image/*"
-                      onChange={handlePhotoChange}
-                      className="hidden"
-                    />
-                  </label>
-                  {isUploading ? (
-                    <p className="text-[9px] font-mono text-blue-600 uppercase tracking-wider animate-pulse font-bold">
-                      Téléversement en cours...
-                    </p>
-                  ) : childPhoto ? (
-                    <p className="text-[9px] font-mono text-green-600 uppercase tracking-wider font-bold">
-                      ✓ Photo prête à l'enregistrement
-                    </p>
-                  ) : (
-                    <p className="text-[9px] font-mono text-black/30 uppercase">
-                      Fichiers JPG, PNG supportés
-                    </p>
-                  )}
-                </div>
-              </div>
+                  {type}
+                </button>
+              ))}
             </div>
           </div>
 
-          {/* Group 2: Parents */}
-          <div className="space-y-6">
-            <div className="border-b border-black/10 pb-3">
-              <h4 className="font-mono font-black text-[10px] text-[#C62828] uppercase tracking-widest">
-                02 / responsables légaux &amp; contacts parentaux
-              </h4>
-            </div>
+          <div className="space-y-1.5">
+            <label className="block text-[10px] font-bold text-gray-600 uppercase tracking-wider">
+              Nom du parent <span className="text-red-500">*</span>
+            </label>
+            <input
+              type="text"
+              required
+              placeholder="Ex: ADOU"
+              value={parentNom}
+              onChange={(e) => setParentNom(e.target.value)}
+              className="w-full px-4 py-3 bg-gray-50/50 border border-gray-200 rounded-xl hover:bg-white hover:border-[#1B2E8A]/30 focus:bg-white focus:border-[#1B2E8A] focus:outline-none transition-all duration-200 font-medium uppercase text-sm"
+            />
+          </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div>
-                <label className="block font-mono tracking-wider text-[9px] uppercase font-black text-black/50 mb-2">
-                  lien de parenté
-                </label>
-                <div className="flex gap-1 border border-black/10 p-1 bg-white">
-                  {["Père", "Mère", "Tuteur/Tutrice"].map((type) => (
-                    <button
-                      key={type}
-                      type="button"
-                      onClick={() => setParentType(type as any)}
-                      className={`flex-1 py-1.5 text-center font-mono text-[8.5px] font-bold uppercase tracking-widest transition-all duration-300 ${
-                        parentType === type
-                          ? "bg-[#1B2E8A] text-white"
-                          : "text-black/50 hover:text-black hover:bg-black/[0.03]"
-                      }`}
-                    >
-                      {type.split("/")[0]}
-                    </button>
-                  ))}
-                </div>
-              </div>
+          <div className="space-y-1.5">
+            <label className="block text-[10px] font-bold text-gray-600 uppercase tracking-wider">
+              Prénoms du parent <span className="text-red-500">*</span>
+            </label>
+            <input
+              type="text"
+              required
+              placeholder="Ex: Auguste"
+              value={parentPrenoms}
+              onChange={(e) => setParentPrenoms(e.target.value)}
+              className="w-full px-4 py-3 bg-gray-50/50 border border-gray-200 rounded-xl hover:bg-white hover:border-[#1B2E8A]/30 focus:bg-white focus:border-[#1B2E8A] focus:outline-none transition-all duration-200 font-medium text-sm"
+            />
+          </div>
+        </div>
 
-              <div>
-                <label className="block font-mono tracking-wider text-[9px] uppercase font-black text-black/50 mb-2">
-                  nom du parent <span className="text-[#C62828] font-bold">*</span>
-                </label>
-                <input
-                  type="text"
-                  required
-                  placeholder="EX: ADOU"
-                  value={parentNom}
-                  onChange={(e) => setParentNom(e.target.value)}
-                  className="w-full px-4 py-3 bg-white border border-black/10 hover:border-black/30 focus:border-black focus:bg-transparent outline-hidden font-sans font-medium transition duration-200 uppercase"
-                />
-              </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="space-y-1.5">
+            <label className="block text-[10px] font-bold text-gray-600 uppercase tracking-wider">
+              Résidence du parent
+            </label>
+            <input
+              type="text"
+              placeholder="Ex: Angré 8ème Tranche"
+              value={parentHabitation}
+              onChange={(e) => setParentHabitation(e.target.value)}
+              className="w-full px-4 py-3 bg-gray-50/50 border border-gray-200 rounded-xl hover:bg-white hover:border-[#1B2E8A]/30 focus:bg-white focus:border-[#1B2E8A] focus:outline-none transition-all duration-200 text-sm"
+            />
+          </div>
 
-              <div>
-                <label className="block font-mono tracking-wider text-[9px] uppercase font-black text-black/50 mb-2">
-                  prénoms du parent <span className="text-[#C62828] font-bold">*</span>
-                </label>
-                <input
-                  type="text"
-                  required
-                  placeholder="Auguste"
-                  value={parentPrenoms}
-                  onChange={(e) => setParentPrenoms(e.target.value)}
-                  className="w-full px-4 py-3 bg-white border border-black/10 hover:border-black/30 focus:border-black focus:bg-transparent outline-hidden font-sans font-medium transition duration-200"
-                />
-              </div>
-            </div>
+          <div className="space-y-1.5">
+            <label className="block text-[10px] font-bold text-gray-600 uppercase tracking-wider">
+              Profession
+            </label>
+            <input
+              type="text"
+              placeholder="Ex: Enseignant, Ingénieur..."
+              value={parentProfession}
+              onChange={(e) => setParentProfession(e.target.value)}
+              className="w-full px-4 py-3 bg-gray-50/50 border border-gray-200 rounded-xl hover:bg-white hover:border-[#1B2E8A]/30 focus:bg-white focus:border-[#1B2E8A] focus:outline-none transition-all duration-200 text-sm"
+            />
+          </div>
+        </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div>
-                <label className="block font-mono tracking-wider text-[9px] uppercase font-black text-black/50 mb-2">
-                  résidence principale du parent
-                </label>
-                <input
-                  type="text"
-                  placeholder="Angré 8ème Tranche, Côte d'Ivoire"
-                  value={parentHabitation}
-                  onChange={(e) => setParentHabitation(e.target.value)}
-                  className="w-full px-4 py-3 bg-white border border-black/10 hover:border-black/30 focus:border-black focus:bg-transparent outline-hidden font-sans font-medium transition duration-200"
-                />
-              </div>
-
-              <div>
-                <label className="block font-mono tracking-wider text-[9px] uppercase font-black text-black/50 mb-2">
-                  profession exerçée
-                </label>
-                <input
-                  type="text"
-                  placeholder="Enseignant, Ingénieur, Administrateur..."
-                  value={parentProfession}
-                  onChange={(e) => setParentProfession(e.target.value)}
-                  className="w-full px-4 py-3 bg-white border border-black/10 hover:border-black/30 focus:border-black focus:bg-transparent outline-hidden font-sans font-medium transition duration-200"
-                />
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div>
-                <label className="block font-mono tracking-wider text-[9px] uppercase font-black text-black/50 mb-2">
-                  téléphone principal <span className="text-[#C62828] font-bold">*</span>
-                </label>
-                <div className="relative">
-                  <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-black/30 shrink-0" />
-                  <input
-                    type="tel"
-                    required
-                    placeholder="+225 07 00 00 00 00"
-                    value={parentTelephone}
-                    onChange={(e) => setParentTelephone(e.target.value)}
-                    className="w-full pl-10 pr-4 py-3 bg-white border border-black/10 hover:border-black/30 focus:border-black focus:bg-transparent outline-hidden font-mono font-medium transition duration-200"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block font-mono tracking-wider text-[9px] uppercase font-black text-black/50 mb-2">
-                  contact whatsapp du parent
-                </label>
-                <div className="relative">
-                  <MessageSquare className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-emerald-600/70 shrink-0" />
-                  <input
-                    type="tel"
-                    placeholder="+225 07 00 00 00 00"
-                    value={parentWhatsApp}
-                    onChange={(e) => setParentWhatsApp(e.target.value)}
-                    className="w-full pl-10 pr-4 py-3 bg-white border border-black/10 hover:border-black/30 focus:border-black focus:bg-transparent outline-hidden font-mono font-medium transition duration-200"
-                  />
-                </div>
-              </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="space-y-1.5">
+            <label className="block text-[10px] font-bold text-gray-600 uppercase tracking-wider">
+              Téléphone <span className="text-red-500">*</span>
+            </label>
+            <div className="relative">
+              <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+              <input
+                type="tel"
+                required
+                placeholder="+225 07 00 00 00 00"
+                value={parentTelephone}
+                onChange={(e) => setParentTelephone(e.target.value)}
+                className="w-full pl-10 pr-4 py-3 bg-gray-50/50 border border-gray-200 rounded-xl hover:bg-white hover:border-[#1B2E8A]/30 focus:bg-white focus:border-[#1B2E8A] focus:outline-none transition-all duration-200 font-mono text-sm"
+              />
             </div>
           </div>
 
-          {/* Elegant Submission CTA with visual feedback */}
-          <div className="pt-6 border-t border-black/15 flex justify-end">
-            <button
-              type="submit"
-              className="px-8 py-4 bg-[#1B2E8A] hover:bg-[#C62828] text-white font-mono font-extrabold text-[10px] uppercase tracking-widest transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer"
-              data-cursor-text="valider"
-            >
-              valider &amp; enregistrer l'adhésion [⟶]
-            </button>
+          <div className="space-y-1.5">
+            <label className="block text-[10px] font-bold text-gray-600 uppercase tracking-wider">
+              WhatsApp
+            </label>
+            <div className="relative">
+              <MessageSquare className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-emerald-500" />
+              <input
+                type="tel"
+                placeholder="+225 07 00 00 00 00"
+                value={parentWhatsApp}
+                onChange={(e) => setParentWhatsApp(e.target.value)}
+                className="w-full pl-10 pr-4 py-3 bg-gray-50/50 border border-gray-200 rounded-xl hover:bg-white hover:border-[#1B2E8A]/30 focus:bg-white focus:border-[#1B2E8A] focus:outline-none transition-all duration-200 font-mono text-sm"
+              />
+            </div>
           </div>
+        </div>
+      </div>
+
+      {/* SUBMIT */}
+      <div className="pt-6 border-t border-gray-100 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <p className="text-[10px] text-gray-400 font-mono">
+          Tous les champs marqués d'un <span className="text-red-500">*</span> sont obligatoires
+        </p>
+        <button
+          type="submit"
+          className="group px-8 py-3.5 bg-[#1B2E8A] hover:bg-[#C62828] text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-all duration-300 flex items-center gap-3 shadow-md shadow-[#1B2E8A]/20 hover:shadow-lg hover:shadow-[#C62828]/20 hover:scale-[1.02]"
+        >
+          <span>Enregistrer l'adhésion</span>
+          <span className="group-hover:translate-x-1 transition-transform">→</span>
+        </button>
+      </div>
         </form>
       </div>
 
-      {/* RETHINK CELLPHONE SHARING DIALOG POPUP MODAL (THE SLEEK INTERACTIVE OVERLAY) */}
-      <AnimatePresence>
-        {qrModalOpen && (
-          <div className="fixed inset-0 bg-black/60 backdrop-blur-md flex items-center justify-center p-4 z-50">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 15 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 15 }}
-              className="bg-[#FAF9F6] text-black w-full max-w-sm rounded-none border border-black p-6 md:p-8 space-y-6 relative selection:bg-black selection:text-white"
-            >
-              
-              {/* Close Button */}
-              <button 
-                onClick={() => setQrModalOpen(false)}
-                className="absolute right-4 top-4 p-1.5 border border-black/10 hover:border-black text-black transition-all cursor-pointer"
-                aria-label="Fermer le dialogue"
+ {/* MODAL DE PARTAGE QR CODE - VERSION AMÉLIORÉE */}
+<AnimatePresence>
+  {qrModalOpen && (
+    <div className="fixed inset-0 bg-black/60 backdrop-blur-md flex items-center justify-center p-4 z-50">
+      <motion.div
+        initial={{ opacity: 0, scale: 0.9, y: 20 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        exit={{ opacity: 0, scale: 0.9, y: 20 }}
+        transition={{ type: "spring", damping: 25, stiffness: 300 }}
+        className="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden"
+      >
+        
+        {/* Header avec dégradé */}
+        <div className="relative bg-[#00ACED] p-6 text-center overflow-hidden">
+          <div className="absolute top-[-50%] right-[-50%] w-full h-full bg-white/5 rounded-full blur-3xl"></div>
+          <div className="absolute bottom-[-50%] left-[-50%] w-full h-full bg-white/5 rounded-full blur-3xl"></div>
+          
+          <button 
+            onClick={() => setQrModalOpen(false)}
+            className="absolute right-4 top-4 p-1.5 bg-white/10 hover:bg-white/20 text-white rounded-lg transition-all backdrop-blur-sm border border-white/10"
+          >
+            <X className="w-4 h-4" />
+          </button>
+
+          <div className="relative">
+            <div className="w-14 h-14 mx-auto bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center mb-3 border-2 border-white/30">
+              <QrCode className="w-7 h-7 text-white" />
+            </div>
+            <h3 className="text-white font-bold text-xl font-sans tracking-tight">
+              Inscription mobile
+            </h3>
+            <p className="text-white/80 text-sm mt-1 font-light">
+              Scannez le QR code pour accéder au formulaire
+            </p>
+          </div>
+        </div>
+
+        {/* Contenu principal */}
+        <div className="p-6 space-y-6">
+          
+          {/* QR Code avec cadre élégant */}
+          <div className="relative max-w-[200px] mx-auto">
+            <div className="absolute inset-0 bg-gradient-to-r from-[#1B2E8A]/5 to-[#00ACED]/5 rounded-xl blur-xl"></div>
+            <div className="relative bg-white rounded-xl border-2 border-gray-100 p-3 shadow-sm">
+              <img 
+                referrerPolicy="no-referrer"
+                src={qrCodeUrl} 
+                alt="QR Code d'inscription" 
+                className="w-full h-full object-contain"
+              />
+            </div>
+            <p className="text-[9px] text-gray-400 text-center mt-2 font-mono uppercase tracking-wider">
+              Scannez avec l'appareil photo
+            </p>
+          </div>
+
+          {/* URL et options de partage */}
+          <div className="space-y-3">
+            
+            {/* Lien URL */}
+            <div className="bg-gray-50 rounded-xl p-3 border border-gray-100">
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex-1 min-w-0">
+                  <p className="text-[8px] text-gray-400 font-bold uppercase tracking-wider">
+                    Lien direct
+                  </p>
+                  <p className="text-xs text-gray-700 font-mono truncate">
+                    {currentUrl}
+                  </p>
+                </div>
+                <button
+                  onClick={handleCopyLink}
+                  className="p-2 bg-white hover:bg-[#1B2E8A] hover:text-white text-gray-600 rounded-lg transition-all border border-gray-200 hover:border-[#1B2E8A] shrink-0 group"
+                  title="Copier le lien"
+                >
+                  {linkCopied ? (
+                    <Check className="w-4 h-4 text-emerald-500 group-hover:text-white" />
+                  ) : (
+                    <Copy className="w-4 h-4 group-hover:text-white" />
+                  )}
+                </button>
+              </div>
+              {linkCopied && (
+                <p className="text-[10px] text-emerald-600 font-semibold mt-1 flex items-center gap-1">
+                  <Check className="w-3 h-3" />
+                  Lien copié !
+                </p>
+              )}
+            </div>
+
+            {/* Boutons de partage - Design amélioré */}
+            <div className="grid grid-cols-2 gap-3">
+              <button
+                onClick={handleWhatsAppShare}
+                className="group flex items-center justify-center gap-2 py-3 px-4 bg-[#25D366] hover:bg-[#128C7E] text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-sm hover:shadow-md hover:scale-[1.02]"
               >
-                <X className="w-4 h-4" />
+                <MessageSquare className="w-4 h-4" />
+                WhatsApp
               </button>
 
-              <div className="space-y-1.5 pr-6">
-                <span className="text-[#C62828] font-mono text-[9px] uppercase tracking-widest block font-black">
-                  accès mobile rapide
-                </span>
-                <h3 className="font-serif font-bold text-xl text-black lowercase">
-                  flashez pour vous inscrire
-                </h3>
-                <p className="text-black/60 text-[11px] leading-relaxed font-sans font-medium">
-                  Scannez ce vrai code QR avec l'appareil photo de n'importe quel smartphone pour remplir directement le formulaire sur votre appareil mobile.
-                </p>
-              </div>
+              <button
+                onClick={handleWebShare}
+                className="group flex items-center justify-center gap-2 py-3 px-4 bg-gray-100 hover:bg-[#1B2E8A] text-gray-600 hover:text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-all hover:shadow-md hover:scale-[1.02]"
+              >
+                <Share2 className="w-4 h-4" />
+                Partager
+              </button>
+            </div>
 
-              {/* QR High Contrast Frame design */}
-              <div className="relative w-52 h-52 mx-auto border border-black/10 p-4 bg-white flex items-center justify-center shadow-xs">
-                <img 
-                  referrerPolicy="no-referrer"
-                  src={qrCodeUrl} 
-                  alt="QR Code d'inscription direct" 
-                  className="w-full h-full object-contain"
-                />
-              </div>
-
-              {/* Quick sharing action cards inside panel */}
-              <div className="space-y-2.5">
-                
-                {/* Form URL Link read card with direct copy button */}
-                <div className="bg-white border border-black/10 p-3 flex items-center justify-between gap-3 text-left">
-                  <div className="truncate flex-1">
-                    <span className="text-[8px] font-mono text-black/40 uppercase tracking-widest block font-bold">url du formulaire</span>
-                    <span className="text-black font-mono text-[9.5px] truncate block mt-0.5">{currentUrl}</span>
-                  </div>
-                  
-                  <button
-                    onClick={handleCopyLink}
-                    className="p-2 border border-black/5 hover:border-black text-black bg-black/[0.02] hover:bg-black/5 transition-all shrink-0 cursor-pointer"
-                    title="Copier le lien"
-                  >
-                    {linkCopied ? (
-                      <Check className="w-3.5 h-3.5 text-emerald-600" />
-                    ) : (
-                      <Copy className="w-3.5 h-3.5 text-black/70" />
-                    )}
-                  </button>
-                </div>
-
-                {/* WhatsApp native routing link button */}
-                <button
-                  onClick={handleWhatsAppShare}
-                  className="w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-mono text-[8.5px] uppercase tracking-widest font-black flex items-center justify-center gap-2 transition duration-300 cursor-pointer"
-                >
-                  <MessageSquare className="w-3.5 h-3.5 text-white" />
-                  partager par WhatsApp
-                </button>
-
-                {/* System standard native Web Share API */}
-                <button
-                  onClick={handleWebShare}
-                  className="w-full py-2.5 px-4 border border-[#1B2E8A] hover:bg-[#1B2E8A] hover:text-white text-[#1B2E8A] font-mono text-[8.5px] uppercase tracking-widest font-black flex items-center justify-center gap-2 transition duration-300 cursor-pointer"
-                >
-                  <Share2 className="w-3.5 h-3.5" />
-                  autres options de partage
-                </button>
-
-              </div>
-
-              <div className="text-[9px] font-mono font-semibold text-black/40 text-center uppercase tracking-widest">
-                saint jean-paul ii • @2026
-              </div>
-
-            </motion.div>
           </div>
-        )}
-      </AnimatePresence>
+
+          {/* Footer */}
+          <div className="text-center pt-2 border-t border-gray-100">
+            <p className="text-[9px] text-gray-400 font-mono uppercase tracking-widest">
+              Paroisse Saint Jean-Paul II • CV-AV
+            </p>
+          </div>
+
+        </div>
+      </motion.div>
+    </div>
+  )}
+</AnimatePresence>
 
       {/* Success Modal showing completed Member Registration Card */}
-      <AnimatePresence>
-        {showMemberCardId && createdMember && (
-          <div className="fixed inset-0 bg-black/60 backdrop-blur-md flex items-center justify-center p-4 z-50">
-            <motion.div
-              initial={{ scale: 0.95, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.95, opacity: 0 }}
-              className="bg-white rounded-none max-w-lg w-full p-6 sm:p-8 space-y-6 shadow-2xl border border-black text-center relative font-sans"
-            >
-              
-              <div className="space-y-1">
-                <div className="w-11 h-11 rounded-none border border-emerald-600/20 bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto mb-2 select-none">
-                  <Check className="w-5 h-5 animate-pulse" />
-                </div>
-                <span className="text-emerald-700 font-mono text-[9px] uppercase tracking-widest block font-black">
-                  congratulations / validation réussie
-                </span>
-                <h3 className="text-2xl font-serif font-black text-black lowercase leading-none">
-                  inscription prise en compte
-                </h3>
-                <p className="text-black/50 text-[11px] leading-relaxed font-sans max-w-sm mx-auto">
-                  Le profil membre numérique est désormais généré. Vous recevrez une notification d'approbation sur votre numéro.
+    {/* Success Modal showing completed Member Registration Card */}
+<AnimatePresence>
+  {showMemberCardId && createdMember && (
+    <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+      <motion.div
+        initial={{ opacity: 0, y: 20, scale: 0.95 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={{ opacity: 0, y: -20, scale: 0.95 }}
+        transition={{ type: "spring", damping: 25, stiffness: 300 }}
+        className="bg-white rounded-2xl max-w-md w-full p-0 shadow-2xl overflow-hidden"
+      >
+        
+        {/* Header avec dégradé et effet de brillance */}
+        <div className="relative bg-[#00ACED] p-6 text-center overflow-hidden">
+          <div className="absolute top-[-50%] right-[-50%] w-full h-full bg-white/5 rounded-full blur-3xl"></div>
+          <div className="absolute bottom-[-50%] left-[-50%] w-full h-full bg-white/5 rounded-full blur-3xl"></div>
+          
+          <motion.div 
+            initial={{ scale: 0 }}
+            animate={{ scale: 1 }}
+            transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
+            className="w-16 h-16 mx-auto bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center mb-3 border-2 border-white/30"
+          >
+            <Check className="w-8 h-8 text-white" />
+          </motion.div>
+          
+          <h3 className="text-white font-bold text-xl font-sans tracking-tight">
+            Inscription validée ! 🎉
+          </h3>
+          <p className="text-white/80 text-sm mt-1 font-light">
+            La fiche de {createdMember.prenoms} a été enregistrée
+          </p>
+        </div>
+
+        {/* Carte Membre Élégante */}
+        <div className="p-6 space-y-5">
+          
+          {/* Badge d'identification */}
+          <div className="flex items-center justify-between bg-gray-50 rounded-xl px-4 py-2.5 border border-gray-100">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-full bg-[#00ACED] flex items-center justify-center text-white font-bold text-sm">
+                {createdMember.nom.charAt(0)}
+              </div>
+              <div>
+                <p className="text-xs font-semibold text-gray-900 uppercase leading-tight">
+                  {createdMember.nom} {createdMember.prenoms}
+                </p>
+                <p className="text-[10px] text-gray-500 font-mono">
+                  ID: {createdMember.id}
                 </p>
               </div>
-
-              {/* Physical/Digital Card component matching beautiful high-status details */}
-              <div className="bg-[#111] text-white p-6 border border-white/10 text-left space-y-4 font-sans relative overflow-hidden">
-                <div className="absolute right-[-40px] bottom-[-40px] w-40 h-40 bg-[radial-gradient(circle_at_center,_white_10%,transparent_60%)] opacity-10 rounded-full"></div>
-                
-                {/* Header card info */}
-                <div className="flex items-center justify-between border-b border-white/10 pb-3.5">
-                  <div>
-                    <h4 className="text-[8px] font-mono font-black tracking-widest text-[#C62828] uppercase"> paroisse saint jean-paul ii</h4>
-                    <p className="text-[9px] text-white/50 font-mono uppercase tracking-wider">section cv-av • abidjan, CI</p>
-                  </div>
-                  <span className="text-[8.5px] font-mono bg-white/10 border border-white/10 text-white font-extrabold px-2.5 py-1">
-                    {createdMember.id}
-                  </span>
-                </div>
-
-                {/* Main Card body */}
-                <div className="flex gap-4 relative z-10">
-                  {/* Photo area with placeholder */}
-                  <div className="w-18 h-18 rounded-none bg-white/5 border border-white/10 overflow-hidden shrink-0 relative">
-                    {createdMember.photoUrl ? (
-                      <img 
-                        referrerPolicy="no-referrer"
-                        src={createdMember.photoUrl} 
-                        alt={createdMember.nom} 
-                        className="w-full h-full object-cover"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center text-white/40 bg-zinc-850">
-                        <UserPlus className="w-5 h-5" />
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="space-y-1 flex-1 min-w-0 text-xs">
-                    <div>
-                      <p className="text-[7.5px] uppercase tracking-widest text-white/40 font-mono">nom &amp; prénoms membre</p>
-                      <h3 className="font-serif font-black text-white leading-none text-base truncate uppercase">{createdMember.nom}</h3>
-                      <p className="text-white/70 text-[11px] font-medium truncate mt-0.5">{createdMember.prenoms}</p>
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-3 pt-2 border-t border-white/10 mt-2">
-                      <div>
-                        <p className="text-[7.5px] uppercase tracking-widest text-white/40 font-mono">grade attribué</p>
-                        <p className="text-[10px] font-mono font-black text-[#C62828] uppercase">{createdMember.grade}</p>
-                      </div>
-                      <div>
-                        <p className="text-[7.5px] uppercase tracking-widest text-white/40 font-mono">ligne d'urgence</p>
-                        <p className="text-[10px] text-white/80 font-mono font-medium leading-none">{createdMember.numeroUrgence}</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Warnings or notices */}
-                <div className="text-[8.5px] font-mono text-white/40 bg-white/[0.03] p-2.5 border border-white/5 leading-relaxed">
-                  * Statut : <strong className="text-amber-500 uppercase">En attente</strong>. Veuillez présenter cette fiche d'adhésion pour confirmation définitive par le bureau des formateurs.
-                </div>
-              </div>
-
-              {/* Action controls */}
-              <div className="flex flex-col sm:flex-row gap-3 pt-2">
-                <button
-                  onClick={triggerPrintReceipt}
-                  className="flex-1 py-3 px-4 bg-transparent hover:bg-[#1B2E8A]/5 text-[#1B2E8A] font-mono tracking-wider font-bold text-[9px] uppercase border border-[#1B2E8A]/10 hover:border-[#1B2E8A] transition-all flex items-center justify-center gap-2 cursor-pointer"
-                >
-                  <Printer className="w-4 h-4" />
-                  imprimer la fiche
-                </button>
-                <button
-                  onClick={() => setShowMemberCardId(null)}
-                  className="flex-1 py-3 px-4 bg-[#1B2E8A] hover:bg-[#C62828] text-white font-mono tracking-widest font-extrabold text-[9px] uppercase transition-all duration-300 cursor-pointer"
-                >
-                  quitter l'aperçu
-                </button>
-              </div>
-
-            </motion.div>
+            </div>
+            <span className="px-2.5 py-1 bg-amber-100 text-amber-700 text-[10px] font-bold rounded-lg uppercase tracking-wider">
+              En attente
+            </span>
           </div>
-        )}
-      </AnimatePresence>
+
+          {/* Informations détaillées */}
+          <div className="grid grid-cols-2 gap-3">
+            <div className="bg-gray-50 rounded-xl p-3 border border-gray-100">
+              <p className="text-[9px] text-gray-400 font-bold uppercase tracking-wider">Grade</p>
+              <p className="text-sm font-bold text-[#1B2E8A] mt-0.5">{createdMember.grade}</p>
+            </div>
+            <div className="bg-gray-50 rounded-xl p-3 border border-gray-100">
+              <p className="text-[9px] text-gray-400 font-bold uppercase tracking-wider">Sexe</p>
+              <p className="text-sm font-bold text-gray-700 mt-0.5">{createdMember.genre}</p>
+            </div>
+            <div className="bg-gray-50 rounded-xl p-3 border border-gray-100">
+              <p className="text-[9px] text-gray-400 font-bold uppercase tracking-wider">Quartier</p>
+              <p className="text-sm font-bold text-gray-700 mt-0.5 truncate">{createdMember.lieuHabitation}</p>
+            </div>
+            <div className="bg-gray-50 rounded-xl p-3 border border-gray-100">
+              <p className="text-[9px] text-gray-400 font-bold uppercase tracking-wider">Urgence</p>
+              <p className="text-sm font-bold text-gray-700 mt-0.5 font-mono">{createdMember.numeroUrgence}</p>
+            </div>
+          </div>
+
+          {/* Informations parentales */}
+          <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl p-3 border border-blue-100">
+            <p className="text-[9px] text-blue-600 font-bold uppercase tracking-wider flex items-center gap-1">
+              <Users className="w-3 h-3" />
+              Contact parent
+            </p>
+            <div className="flex items-center justify-between mt-1">
+              <div>
+                <p className="text-xs font-semibold text-gray-800">
+                  {createdMember.parentType}. {createdMember.parentNom} {createdMember.parentPrenoms}
+                </p>
+                <p className="text-[10px] text-gray-500 font-mono">{createdMember.parentTelephone}</p>
+              </div>
+              {createdMember.parentWhatsApp && (
+                <span className="text-[10px] font-bold text-green-600 bg-green-50 px-2 py-0.5 rounded-lg">
+                  WhatsApp ✓
+                </span>
+              )}
+            </div>
+          </div>
+
+          {/* Note d'information */}
+          <div className="flex items-start gap-2 bg-amber-50 border border-amber-200 rounded-xl p-3">
+            <AlertTriangle className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />
+            <p className="text-[10px] text-amber-700 leading-relaxed">
+              <span className="font-bold">Statut :</span> En attente de validation. 
+              Présentez cette fiche au bureau des formateurs pour finaliser l'inscription.
+            </p>
+          </div>
+
+        </div>
+
+        {/* Actions */}
+        <div className="p-6 pt-0 flex flex-col sm:flex-row gap-3">
+          <button
+            onClick={triggerPrintReceipt}
+            className="flex-1 py-3 px-4 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-xs uppercase tracking-wider rounded-xl transition-all flex items-center justify-center gap-2 border border-gray-200"
+          >
+            <Printer className="w-4 h-4" />
+            Imprimer
+          </button>
+          <button
+            onClick={() => setShowMemberCardId(null)}
+            className="flex-1 py-3 px-4 bg-[#00ACED] hover:shadow-lg hover:scale-[1.02] text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-all duration-300"
+          >
+            Fermer
+          </button>
+        </div>
+
+      </motion.div>
+    </div>
+  )}
+</AnimatePresence>
     </div>
   );
 }
