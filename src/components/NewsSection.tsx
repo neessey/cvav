@@ -417,7 +417,7 @@ const handleProceedToPayment = async () => {
               <div className="bg-[#1B2E8A] text-white p-5 flex items-center justify-between shrink-0">
                 <div>
                   <h3 className="font-serif font-black text-sm lowercase tracking-wider">
-                    formulaire d'adhésion d'activité
+                    Formulaire d'adhésion d'activité
                   </h3>
                   <p className="text-[10px] font-mono text-white/70 mt-0.5 truncate max-w-xs sm:max-w-md">
                     {registeringActivity.title}
@@ -540,7 +540,13 @@ const handleProceedToPayment = async () => {
                               : "border-gray-200 hover:border-gray-300"
                           }`}
                         >
-                          <div className="w-7 h-7 bg-[#00ACED] text-white rounded-lg flex items-center justify-center font-bold font-mono">W</div>
+                          <div className="w-7 h-7 bg-white rounded-lg flex items-center justify-center overflow-hidden border border-[#00ACED]/20">
+                            <img
+                              src="/assets/wave.jpg"
+                              alt="Wave logo"
+                              className="w-8 h-8 object-contain"
+                            />
+                          </div>
                           <div>
                             <p className="text-gray-900 leading-tight">Wave</p>
                             <p className="text-[10px] text-gray-400 font-normal">Sans frais</p>
@@ -555,8 +561,13 @@ const handleProceedToPayment = async () => {
                               : "border-gray-200 hover:border-gray-300"
                           }`}
                         >
-                          <div className="w-7 h-7 bg-[#FF6600] text-white rounded-lg flex items-center justify-center font-bold font-mono">OM</div>
-                          <div>
+<div className="w-7 h-7 bg-white rounded-lg flex items-center justify-center overflow-hidden border border-[#00ACED]/20">
+                            <img
+                              src="/assets/orange.jpg"
+                              alt="Orange Money logo"
+                              className="w-8 h-8 object-contain"
+                            />
+                          </div>                          <div>
                             <p className="text-gray-900 leading-tight">Orange Money</p>
                             <p className="text-[10px] text-gray-400 font-normal">Instantané</p>
                           </div>
@@ -570,8 +581,13 @@ const handleProceedToPayment = async () => {
                               : "border-gray-200 hover:border-gray-300"
                           }`}
                         >
-                          <div className="w-7 h-7 bg-[#FFCC00] text-blue-900 rounded-lg flex items-center justify-center font-bold font-mono">M</div>
-                          <div>
+<div className="w-7 h-7 bg-white rounded-lg flex items-center justify-center overflow-hidden border border-[#00ACED]/20">
+                            <img
+                              src="/assets/MTN.jpg"
+                              alt="MTN MoMo logo"
+                              className="w-8 h-8 object-contain"
+                            />
+                          </div>                          <div>
                             <p className="text-gray-900 leading-tight">MTN MoMo</p>
                             <p className="text-[10px] text-gray-400 font-normal">Sécurisé</p>
                           </div>
@@ -585,8 +601,13 @@ const handleProceedToPayment = async () => {
                               : "border-gray-200 hover:border-gray-300"
                           }`}
                         >
-                          <div className="w-7 h-7 bg-green-600 text-white rounded-lg flex items-center justify-center"><Coins className="w-4 h-4" /></div>
-                          <div>
+<div className="w-7 h-7 bg-white rounded-lg flex items-center justify-center overflow-hidden border border-[#00ACED]/20">
+                            <img
+                              src="/assets/cash.jpg"
+                              alt="Cash logo"
+                              className="w-8 h-8 object-contain"
+                            />
+                          </div>                          <div>
                             <p className="text-gray-900 leading-tight">Espèces</p>
                             <p className="text-[10px] text-gray-400 font-normal">Visa Secrétariat</p>
                           </div>
@@ -651,17 +672,18 @@ const handleProceedToPayment = async () => {
         </div>
       </div>
 
-      {/* Bouton d'ouverture du lien */}
-      <a
-        href={link ?? "#"}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="w-full py-3.5 rounded-2xl text-xs font-bold flex items-center justify-center gap-2 bg-[#1B2E8A] text-white hover:bg-[#C62828] transition"
-      >
-        <Smartphone className="w-4 h-4" />
-        Payer {price} FCFA via {paymentMethod}
-      </a>
-
+     {/* Bouton d'ouverture du lien - UNIQUEMENT POUR WAVE */}
+{(paymentMethod?.toLowerCase() === 'wave' || paymentMethod?.toLowerCase() === 'wave money') && (
+  <a
+    href={link ?? "#"}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="w-full py-3.5 rounded-2xl text-xs font-bold flex items-center justify-center gap-2 bg-[#1B2E8A] text-white hover:bg-[#C62828] transition"
+  >
+    <Smartphone className="w-4 h-4" />
+    Payer {price} FCFA via {paymentMethod}
+  </a>
+)}
       {paymentMethod === "Wave" && (
         <p className="text-[10px] text-gray-400 text-center">
           Vous allez être redirigé vers Wave CI pour finaliser le paiement.
@@ -722,77 +744,158 @@ const handleProceedToPayment = async () => {
 
                 {/* STEP 4: Registration Receipt */}
                 {paymentStep === "receipt" && (
-                  <div className="space-y-6">
-                    <div className="border-4 border-dashed border-gray-100 p-6 rounded-3xl space-y-5 bg-white shadow-3xs" id="printable-area">
-                      <div className="text-center border-b border-gray-100 pb-4 space-y-1">
-                        <span className="text-[9px] font-mono text-[#C62828] font-black uppercase tracking-widest">// fiche officielle d'adhésion d'activité</span>
-                        <h4 className="text-lg font-serif font-black text-gray-900 leading-tight">CVAV ST JEAN-PAUL II ANGRÉ</h4>
-                        <p className="text-[10px] text-gray-400">Reçu d'inscription officiel du participant</p>
-                        {paymentReference && (
-                          <p className="text-[9px] text-green-600 font-mono">Réf. Génius Pay: {paymentReference}</p>
-                        )}
-                      </div>
+  <div className="space-y-6">
+    <div className="bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden" id="printable-area">
+      
+      {/* Header avec effet de carte */}
+      <div className="bg-[#1B2E8A] px-6 py-6 text-white relative">
+        <div className="absolute right-0 top-0 w-40 h-40 bg-white/5 rounded-full blur-2xl"></div>
+        <div className="absolute left-0 bottom-0 w-32 h-32 bg-white/5 rounded-full blur-2xl"></div>
+        
+        <div className="relative flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div className="flex items-center gap-2">
+              <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center text-sm">
+                ✓
+              </div>
+              <div>
+                <p className="text-[8px] font-mono text-white/60 uppercase tracking-widest">
+                  Confirmation d'inscription
+                </p>
+                <h3 className="text-lg font-bold font-sans">
+                  CV-AV • St Jean-Paul II
+                </h3>
+              </div>
+            </div>
+          </div>
+          <div className="bg-white/10 backdrop-blur-sm rounded-xl px-4 py-2 border border-white/20 text-center">
+            <p className="text-[7px] text-white/60 font-mono uppercase tracking-wider">Référence</p>
+            <p className="text-xs font-mono font-bold text-white">
+              {paymentReference || `TX-${Date.now().toString().slice(-8)}`}
+            </p>
+          </div>
+        </div>
+      </div>
 
-                      {(() => {
-                        const child = members.find(m => m.id === selectedChildId);
-                        const price = registeringActivity.price ?? 0;
-                        const isCash = paymentMethod === "Espèces";
-                        
-                        return (
-                          <div className="space-y-4 text-xs font-mono">
-                            <div className="grid grid-cols-2 gap-y-2.5 gap-x-4">
-                              <div>
-                                <span className="text-gray-400 block text-[9px] font-bold uppercase">Activité :</span>
-                                <span className="text-gray-900 font-bold">{registeringActivity.title}</span>
-                              </div>
-                              <div>
-                                <span className="text-gray-400 block text-[9px] font-bold uppercase">Date Activité :</span>
-                                <span className="text-gray-900 font-bold">{registeringActivity.date}</span>
-                              </div>
-                              <div>
-                                <span className="text-gray-400 block text-[9px] font-bold uppercase">Enfant Inscrit :</span>
-                                <span className="text-gray-900 font-bold uppercase">{child?.nom} {child?.prenoms}</span>
-                              </div>
-                              <div>
-                                <span className="text-gray-400 block text-[9px] font-bold uppercase">ID Unique :</span>
-                                <span className="text-gray-900 font-bold text-blue-700">{child?.id}</span>
-                              </div>
-                              <div>
-                                <span className="text-gray-400 block text-[9px] font-bold uppercase">Frais :</span>
-                                <span className="text-gray-900 font-bold">{price} FCFA</span>
-                              </div>
-                              <div>
-                                <span className="text-gray-400 block text-[9px] font-bold uppercase">Statut :</span>
-                                <span className={`font-bold uppercase ${isCash ? "text-orange-600" : "text-green-600"}`}>
-                                  {isCash ? "🔴 En attente (espèces)" : "🟢 Payé"}
-                                </span>
-                              </div>
-                              <div>
-                                <span className="text-gray-400 block text-[9px] font-bold uppercase">Moyen :</span>
-                                <span className="text-gray-900 font-bold">{paymentMethod}</span>
-                              </div>
-                              <div>
-                                <span className="text-gray-400 block text-[9px] font-bold uppercase">Date :</span>
-                                <span className="text-gray-900 font-bold">{new Date().toISOString().split('T')[0]}</span>
-                              </div>
-                            </div>
+      {/* Corps */}
+      {(() => {
+        const child = members.find(m => m.id === selectedChildId);
+        const price = registeringActivity.price ?? 0;
+        const isCash = paymentMethod === "Espèces";
+        
+        return (
+          <div className="p-6 space-y-5">
+            {/* Grille d'informations */}
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <div className="bg-gray-50 rounded-xl p-3">
+                <p className="text-[7px] text-gray-400 font-bold uppercase tracking-wider">Activité</p>
+                <p className="text-xs font-bold text-gray-900 truncate mt-0.5">{registeringActivity.title}</p>
+              </div>
+              <div className="bg-gray-50 rounded-xl p-3">
+                <p className="text-[7px] text-gray-400 font-bold uppercase tracking-wider">Date</p>
+                <p className="text-xs font-bold text-gray-900 mt-0.5">{registeringActivity.date}</p>
+              </div>
+              <div className="bg-gray-50 rounded-xl p-3">
+                <p className="text-[7px] text-gray-400 font-bold uppercase tracking-wider">Participant</p>
+                <p className="text-xs font-bold text-gray-900 truncate mt-0.5 uppercase">{child?.nom}</p>
+              </div>
+              
+            </div>
 
-                            <div className="pt-4 border-t border-gray-100 flex flex-col items-center gap-2">
-                              <QrCode className="w-16 h-16 text-gray-800" />
-                              <span className="text-[9px] text-gray-400">ID-TX-{Date.now().toString().slice(-8)}</span>
-                            </div>
+            {/* Montant et statut */}
+            <div className="flex flex-col sm:flex-row gap-3">
+              <div className="flex-1 bg-[#00ACED] rounded-xl p-4 text-white">
+                <p className="text-[7px] text-white/60 font-bold uppercase tracking-wider">Montant</p>
+                <p className="text-2xl font-black">{price} <span className="text-sm font-bold text-white/60">FCFA</span></p>
+              </div>
+              <div className={`flex-1 rounded-xl p-4 border-2 ${
+                isCash 
+                  ? 'border-orange-200 bg-orange-50' 
+                  : 'border-green-200 bg-green-50'
+              }`}>
+                <p className="text-[7px] text-gray-400 font-bold uppercase tracking-wider">Statut</p>
+                <div className="flex items-center gap-2 mt-1">
+                  <span className={`w-2.5 h-2.5 rounded-full ${
+                    isCash ? 'bg-orange-500 animate-pulse' : 'bg-green-500'
+                  }`}></span>
+                  <span className={`text-sm font-bold ${
+                    isCash ? 'text-orange-600' : 'text-green-600'
+                  }`}>
+                    {isCash ? 'En attente de validation' : 'Payé'}
+                  </span>
+                </div>
+              </div>
+            </div>
 
-                            {isCash && (
-                              <p className="text-[10.5px] text-orange-600 text-center leading-normal border border-orange-100 bg-orange-50/50 p-2.5 rounded-xl font-sans font-medium">
-                                ⚠ <b>À SAVOIR :</b> Veuillez vous rendre au secrétariat avec la somme de <b>{price} FCFA</b> pour faire valider définitivement votre ticket.
-                              </p>
-                            )}
-                          </div>
-                        );
-                      })()}
-                    </div>
-                  </div>
+            {/* Paiement */}
+            <div className="flex items-center justify-between bg-gray-50 rounded-xl px-4 py-3 border border-gray-100">
+              <span className="text-[8px] text-gray-400 font-bold uppercase tracking-wider">Moyen de paiement</span>
+              <div className="flex items-center gap-2">
+                {paymentMethod === 'Wave' && (
+                  <span className="text-xs font-bold text-[#1B2E8A] bg-[#1B2E8A]/10 px-3 py-1 rounded-lg">
+                    Wave
+                  </span>
                 )}
+                {paymentMethod === 'Orange' && (
+                  <span className="text-xs font-bold text-orange-600 bg-orange-50 px-3 py-1 rounded-lg">
+                    Orange Money
+                  </span>
+                )}
+                {paymentMethod === 'MTN' && (
+                  <span className="text-xs font-bold text-yellow-600 bg-yellow-50 px-3 py-1 rounded-lg">
+                    MTN MoMo
+                  </span>
+                )}
+                {paymentMethod === 'Espèces' && (
+                  <span className="text-xs font-bold text-green-600 bg-green-50 px-3 py-1 rounded-lg">
+                    Espèces
+                  </span>
+                )}
+              </div>
+            </div>
+
+            {/* Alerte espèces */}
+            {isCash && (
+              <div className="bg-amber-50 border-2 border-amber-200 rounded-xl p-4">
+                <div className="flex items-start gap-3">
+                  <span className="text-amber-600 text-lg">💡</span>
+                  <div>
+                    <p className="text-xs font-bold text-amber-700">Paiement en espèces</p>
+                    <p className="text-[10px] text-amber-600 leading-relaxed mt-0.5">
+                      Présentez-vous au secrétariat avec <strong>{price} FCFA</strong> pour finaliser votre inscription.
+                      Un reçu définitif vous sera délivré.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            )}
+
+             {/* ✅ NOTE AJOUTÉE : Récupération du reçu physique */}
+            <div className="bg-[#1B2E8A]/5 border-2 border-[#1B2E8A]/20 rounded-xl p-4 flex items-start gap-3">
+              <div className="w-8 h-8 bg-[#1B2E8A] rounded-full flex items-center justify-center shrink-0 mt-0.5">
+                <span className="text-white text-sm">📄</span>
+              </div>
+              <div>
+                <p className="text-xs font-bold text-[#1B2E8A]">Récupération du reçu physique</p>
+                <p className="text-[10px] text-gray-600 leading-relaxed mt-0.5">
+                  Les parents sont invités à se présenter en <strong>section CV-AV</strong> pour récupérer 
+                  le reçu physique de leur paiement. 
+                </p>
+                
+              </div>
+            </div>
+
+            {/* Footer */}
+            <div className="pt-4 border-t border-gray-100 flex justify-between items-center text-[8px] text-gray-400 font-mono">
+              <span>Paroisse St Jean-Paul II • Angré</span>
+              <span>{new Date().toISOString().split('T')[0]}</span>
+            </div>
+          </div>
+        );
+      })()}
+    </div>
+  </div>
+)}
               </div>
 
               {/* Modal footer control buttons */}
