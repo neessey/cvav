@@ -68,6 +68,9 @@ export interface Member {
   status: "En attente" | "Actif";
   photoUrl?: string;
 
+    paiements?: MemberPayment[];
+
+
   // Correspondence notebook features
   absences: AbsenceRecord[];
   sanctions: SanctionRecord[];
@@ -78,6 +81,15 @@ export interface Member {
     formateur: string;
     note?: string;
   }[];
+}
+
+export interface MemberPayment {
+  amount: number;
+  reference: string;
+  date: string;
+  method: "Wave" | "Orange" | "MTN" | "Espèces" | string;
+  type: "Inscription" | "Réinscription" | "Activité";
+  annee: string;
 }
 
 export type NewsCategory = "Réunion" | "Sortie" | "Camp de formation" | "Journée spéciale";

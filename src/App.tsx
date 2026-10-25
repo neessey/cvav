@@ -12,9 +12,7 @@ import {
 import { 
   Member, NewsArticle, ParishEvent, GalleryItem, Activity, MemberGrade 
 } from "./types";
-import { 
-  INITIAL_MEMBERS, INITIAL_NEWS, INITIAL_PARISH_EVENTS, INITIAL_GALLERY, INITIAL_ACTIVITIES 
-} from "./data";
+
 import { db } from "./lib/firebase";
 import { 
   collection, onSnapshot, doc, setDoc, deleteDoc, getDocs, writeBatch 
@@ -233,10 +231,10 @@ export default function App() {
     let unsubActivities: (() => void) | undefined;
 
     const initAll = async () => {
-      unsubMembers = await syncCollection("cvav_members", INITIAL_MEMBERS, setMembers);
-      unsubNews = await syncCollection("cvav_news", INITIAL_NEWS, setNews);
-      unsubGallery = await syncCollection("cvav_gallery", INITIAL_GALLERY, setGalleryItems);
-      unsubActivities = await syncCollection("cvav_activities", INITIAL_ACTIVITIES, setActivities);
+      unsubMembers = await syncCollection("cvav_members", [], setMembers);
+      unsubNews = await syncCollection("cvav_news", [], setNews);
+      unsubGallery = await syncCollection("cvav_gallery", [], setGalleryItems);
+      unsubActivities = await syncCollection("cvav_activities", [], setActivities);
     };
 
     initAll();
@@ -289,6 +287,57 @@ export default function App() {
       handleFirestoreError(err, OperationType.WRITE, `cvav_members/${updated.id}`);
     }
   };
+
+  const handleRenewMember = async (
+  memberId: string, 
+  payment: { amount: number; reference: string; date: string; method: "Wave" }
+) => {
+  try {
+    const match = members.find(m => m.id === memberId);
+    if (!match) return;
+
+    const currentYear = new Date().getFullYear().toString();
+    const updated: Member = {
+      ...match,
+      status: "Actif",
+      anneeAdhesion: currentYear,
+      // Historique de paiement (ajoutez le champ dans votre type Member si pas déjà fait)
+      ...(match as any).paiements ? {
+        paiements: [
+          ...((match as any).paiements || []),
+          { ...payment, type: "Réinscription", annee: currentYear }
+        ]
+      } : {
+        paiements: [{ ...payment, type: "Réinscription", annee: currentYear }]
+      } as any
+    };
+    const handleConfirmRegistrationPayment = async (
+  memberId: string,
+  payment: { amount: number; reference: string; date: string; method: "Wave" }
+) => {
+  try {
+    const match = members.find(m => m.id === memberId);
+    if (!match) return;
+
+    const updated: Member = {
+      ...match,
+      paiements: [
+        ...((match as any).paiements || []),
+        { ...payment, type: "Inscription", annee: new Date().getFullYear().toString() }
+      ]
+    } as Member;
+
+    await setDoc(doc(db, "cvav_members", memberId), updated);
+  } catch (err) {
+    handleFirestoreError(err, OperationType.WRITE, `cvav_members/${memberId}`);
+  }
+};
+
+    await setDoc(doc(db, "cvav_members", memberId), updated);
+  } catch (err) {
+    handleFirestoreError(err, OperationType.WRITE, `cvav_members/${memberId}`);
+  }
+};
 
   // Actus/News
   const handleCreateArticle = async (art: NewsArticle) => {
@@ -390,6 +439,13 @@ const handleDeleteGalleryItem = async (id: string) => {
       handleFirestoreError(err, OperationType.WRITE, `cvav_activities/${registrationActivity.id}`);
     }
   };
+
+  function handleConfirmRegistrationPayment(
+    memberId: string,
+    payment: { amount: number; reference: string; date: string; method: "Wave" }
+  ): void {
+    throw new Error("Function not implemented.");
+  }
 
   // APP GENERAL LAYOUT RENDER
   return (
@@ -641,12 +697,15 @@ Ici à Jean Paul II, la vie se construit ensemble, comme une famille.
             )}
 
             {/* 6. ENROLLMENT MODULE (CORE) */}
-            {activeTab === "enroll" && (
-              <EnrollmentModule
-                onRegisterMember={handleRegisterMember}
-                appUrl=""
-              />
-            )}
+           {activeTab === "enroll" && (
+  <EnrollmentModule
+    onRegisterMember={handleRegisterMember}
+    onRenewMember={handleRenewMember}
+    onConfirmRegistrationPayment={handleConfirmRegistrationPayment}
+    members={members}
+    appUrl=""
+  />
+)}
 
 {/* 7. ADMIN DASHBOARD PRO - AVEC PROTECTION */}
 {activeTab === "admin" && (
@@ -853,10 +912,21 @@ Ici à Jean Paul II, la vie se construit ensemble, comme une famille.
           </p>
 
           <div className="mt-4 space-y-2 text-sm">
-
-            <p className="font-medium">
-              +225 07 57 70 20 43
-            </p>
+<p className="font-medium">
+  <a href="tel:+2250757702043" className="hover:text-[#C62828] transition-colors">
+    +225 07 57 70 20 43
+  </a>
+</p>
+<p className="font-medium">
+  <a 
+    href="https://wa.me/2250757702043" 
+    target="_blank" 
+    rel="noopener noreferrer"
+    className="hover:text-[#25D366] transition-colors"
+  >
+    +225 07 57 70 20 43 (WhatsApp)
+  </a>
+</p>
 
             <p className="text-white/50">
               Archidiocèse d'Abidjan • Côte d'Ivoire
