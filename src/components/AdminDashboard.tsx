@@ -2000,8 +2000,9 @@ const uploadToCloudinary = async (file: File): Promise<string> => {
                       >
                         <option value="AUTO">Selon l’âge (Benjamin, Cadet, Aîné)</option>
                         <option value={MemberGrade.MENEUR}>Meneur (formation validée)</option>
-                        <option value={MemberGrade.AA}>Animateur Adjoint</option>
-                        <option value={MemberGrade.AC}>Animateur Confirmé</option>
+                        <option value={MemberGrade.AA}>AA</option>
+                        <option value={MemberGrade.AC}>AC</option>
+                        <option value={MemberGrade.AP}>AP</option>
                       </select>
                     </div>
                   </div>
