@@ -14,6 +14,7 @@ import {
   Search
 } from "lucide-react";
 import { Member, MemberGrade } from "../types";
+import { calculerAge } from "../lib/grade";
 import { uploadToCloudinary } from "../lib/upload";
 
 // ============================================================================
@@ -21,7 +22,7 @@ import { uploadToCloudinary } from "../lib/upload";
 // ============================================================================
 // TODO (Yaniss) : remplace par ton vrai lien marchand Wave Business
 // Format habituel : https://pay.wave.com/m/M_XXXXXXXXXXXX/c/ci/
-const WAVE_BUSINESS_LINK = "https://pay.wave.com/m/M_XXXXXXXXXXXX/c/ci/";
+const WAVE_BUSINESS_LINK = "https://pay.wave.com/m/M_ci_qmO6aKLvprj5/c/ci/";
 const FRAIS_INSCRIPTION = 5000;
 const FRAIS_REINSCRIPTION = 3000;
 
@@ -249,27 +250,14 @@ export default function EnrollmentModule({ onRegisterMember, appUrl, members = [
         explanation: "Saisir une date de naissance"
       };
     }
-    const birth = new Date(birthdate);
-    const now = new Date();
-    let age = now.getFullYear() - birth.getFullYear();
-    const m = now.getMonth() - birth.getMonth();
-    if (m < 0 || (m === 0 && now.getDate() < birth.getDate())) {
-      age--;
-    }
+    const age = calculerAge(birthdate) ?? 0;
 
-    if (age >= 15) {
-      return {
-        grade: MemberGrade.MENEUR,
-        age,
-        label: "Meneur",
-        explanation: `Foulard Blanc bordé d'Orange  (15 ans et plus).`
-      };
-    } else if (age >= 12) {
+    if (age >= 12) {
       return {
         grade: MemberGrade.AINE,
         age,
         label: "Aîné",
-        explanation: `Foulard Orange bordé de Blanc  (12 à 15 ans).`
+        explanation: `Foulard Orange bordé de Blanc  (12 ans et plus).`
       };
     } else if (age >= 9) {
       return {

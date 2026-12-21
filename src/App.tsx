@@ -18,6 +18,7 @@ import {
   collection, onSnapshot, doc, setDoc, deleteDoc, getDocs, writeBatch 
 } from "firebase/firestore";
 import { uploadToCloudinary } from "./lib/upload";
+import { gradeActuel } from "./lib/grade";
 // Ensure ImportMeta.env typing for Vite env vars
 declare global {
   interface ImportMetaEnv {
@@ -196,7 +197,7 @@ export default function App() {
     const syncCollection = async <T extends { id: string }>(
       colName: string,
       initialData: T[],
-      setter: React.Dispatch<React.SetStateAction<T[]>>
+      setter: (loaded: T[]) => void
     ) => {
       const colRef = collection(db, colName);
       try {
@@ -231,7 +232,8 @@ export default function App() {
     let unsubActivities: (() => void) | undefined;
 
     const initAll = async () => {
-      unsubMembers = await syncCollection("cvav_members", [], setMembers);
+      unsubMembers = await syncCollection<Member>("cvav_members", [], (liste: Member[]) =>
+        setMembers(liste.map(m => ({ ...m, grade: gradeActuel(m) }))));
       unsubNews = await syncCollection("cvav_news", [], setNews);
       unsubGallery = await syncCollection("cvav_gallery", [], setGalleryItems);
       unsubActivities = await syncCollection("cvav_activities", [], setActivities);

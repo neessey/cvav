@@ -20,6 +20,7 @@ import {
   PieChart, Pie, Cell
 } from "recharts";
 import { Member, MemberGrade, Activity, NewsArticle, GalleryItem } from "../types";
+import { changerGrade } from "../lib/grade";
 
 const getDefaultPhoto = (nom: string, prenoms: string) => {
   const initials = `${nom.charAt(0)}${prenoms.charAt(0)}`;
@@ -1993,14 +1994,12 @@ const uploadToCloudinary = async (file: File): Promise<string> => {
                     <div>
                       <label className="block text-gray-500 font-bold uppercase tracking-wider mb-1">Grade</label>
                       <select
-                        value={editingMember.grade}
-                        onChange={e => setEditingMember({ ...editingMember, grade: e.target.value as MemberGrade })}
+                        value={[MemberGrade.MENEUR, MemberGrade.AA, MemberGrade.AC].includes(editingMember.grade) ? editingMember.grade : "AUTO"}
+                        onChange={e => setEditingMember(changerGrade(editingMember, e.target.value as MemberGrade | "AUTO"))}
                         className="w-full p-2 bg-gray-50 border border-gray-200 rounded-lg outline-hidden text-xs"
                       >
-                        <option value={MemberGrade.BENJAMIN}>Benjamin</option>
-                        <option value={MemberGrade.CADET}>Cadet</option>
-                        <option value={MemberGrade.AINE}>Aîné</option>
-                        <option value={MemberGrade.MENEUR}>Meneur</option>
+                        <option value="AUTO">Selon l’âge (Benjamin, Cadet, Aîné)</option>
+                        <option value={MemberGrade.MENEUR}>Meneur (formation validée)</option>
                         <option value={MemberGrade.AA}>Animateur Adjoint</option>
                         <option value={MemberGrade.AC}>Animateur Confirmé</option>
                       </select>

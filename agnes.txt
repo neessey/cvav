@@ -1,2 +1,0 @@
-$env:AGNES_API_KEY = "sk-eG1JhtMfQRt6GjLQyNw7Pv790h2cKPBW0Ya02l8pvK9yYUCT"
-python main_idea2video.py creatives/presentation_association.yaml
