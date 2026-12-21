@@ -692,14 +692,7 @@ const uploadToCloudinary = async (file: File): Promise<string> => {
                   </div>
                 </div>
 
-                <div className="bg-gradient-to-br from-[#1B2E8A] to-[#00ACED] text-white p-4 md:p-5 rounded-2xl shadow-3xs flex items-center justify-between">
-                  <div className="min-w-0">
-                    <h5 className="text-[9px] md:text-[10px] text-blue-200 font-bold uppercase tracking-wider">Inscriptions</h5>
-                    <span className="text-xl md:text-2xl font-black">Actives</span>
-                    <p className="text-[9px] md:text-[10px] text-blue-100 mt-0.5">QR Code direct</p>
-                  </div>
-                  <TrendingUp className="w-8 h-8 md:w-10 md:h-10 text-white/20 shrink-0" />
-                </div>
+              
               </div>
 
               {/* Graphical charts grid - RESPONSIVE */}
@@ -759,45 +752,7 @@ const uploadToCloudinary = async (file: File): Promise<string> => {
                   </div>
                 </div>
 
-                <div className="bg-white border border-gray-100 p-4 md:p-5 rounded-3xl shadow-3xs space-y-4">
-                  <h4 className="font-sans font-bold text-gray-900 text-sm">Distribution par Groupes d'Ages</h4>
-                  <div className="h-48 md:h-60">
-                    <ResponsiveContainer width="100%" height="100%">
-                      <RecBarChart data={ageData}>
-                        <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                        <XAxis dataKey="name" tick={{ fontSize: 10 }} />
-                        <YAxis allowDecimals={false} />
-                        <Tooltip />
-                        <Bar dataKey="membres" fill="#C62828" radius={[4, 4, 0, 0]} name="Membres" />
-                      </RecBarChart>
-                    </ResponsiveContainer>
-                  </div>
-                </div>
-
-                <div className="bg-white border border-gray-100 p-4 md:p-5 rounded-3xl shadow-3xs space-y-4">
-                  <h4 className="font-sans font-bold text-[#1B2E8A] text-sm flex items-center gap-1.5">
-                    <Map className="w-5 h-5 text-[#00ACED]" />
-                    Répartition par Quartier
-                  </h4>
-                  
-                  {quarterData.length === 0 ? (
-                    <div className="h-48 md:h-60 flex items-center justify-center text-gray-400 text-xs">
-                      Aucune donnée disponible.
-                    </div>
-                  ) : (
-                    <div className="h-48 md:h-60">
-                      <ResponsiveContainer width="100%" height="100%">
-                        <RecBarChart data={quarterData} layout="vertical">
-                          <CartesianGrid strokeDasharray="3 3" horizontal={false} />
-                          <XAxis type="number" allowDecimals={false} />
-                          <YAxis dataKey="name" type="category" tick={{ fontSize: 9 }} width={60} />
-                          <Tooltip />
-                          <Bar dataKey="membres" fill="#00ACED" radius={[0, 4, 4, 0]} name="Membres" />
-                        </RecBarChart>
-                      </ResponsiveContainer>
-                    </div>
-                  )}
-                </div>
+               
 
               </div>
             </div>
